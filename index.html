@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Indonesia National Parks</title>
+    
+    <!-- Mapbox GL JS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body oncontextmenu="return false;">
+    <script>
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) return false;
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+        }
+    </script>
+    <!-- Zoom Vignette Effect -->
+    <div id="zoom-vignette" class="zoom-vignette"></div>
+    
+    <div class="container">
+
+        <!-- Map container -->
+        <div id="map"></div>
+        
+        <!-- Main Title -->
+        <div class="main-title">
+            <h1>Indonesia National Parks</h1>
+            <p>Explore Indonesia's protected areas</p>
+        </div>
+        
+        <!-- Reset View Button (Moved to Bottom) -->
+        
+        <!-- Parks Statistics -->
+        <div class="parks-stats">
+            <div class="stat-item">
+                <div class="stat-label">Total Parks</div>
+                <div class="stat-value" id="total-parks-value">56</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Total Area</div>
+                <div class="stat-value" id="total-area-value">16.4M</div>
+                <div class="stat-unit">hectares</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Provinces</div>
+                <div class="stat-value" id="provinces-value">34</div>
+            </div>
+        </div>
+        
+        <!-- Parks List Container -->
+        <div class="parks-list-container">
+            <div class="parks-list-wrapper">
+                <div class="parks-list" id="parks-list">
+                    <!-- Parks will be dynamically loaded here -->
+                </div>
+            </div>
+            <!-- Swipe hint removed -->
+        </div>
+        
+        <!-- Park Detail Card (Right Side) -->
+        <div class="park-detail-card" id="park-detail-card">
+            <div class="card-header">
+                <div class="card-header-content">
+                    <div class="card-logo" id="card-park-logo"></div>
+                    <h2 id="card-park-name"></h2>
+                </div>
+                <button class="close-btn" id="close-card">×</button>
+            </div>
+            <div class="card-body" id="park-detail-content">
+                <!-- Satellite snapshot will be inserted here by JavaScript -->
+                <div class="park-info">
+                    <div class="info-item">
+                        <span id="card-park-location"></span>
+                    </div>
+                    <div class="info-item">
+                        <span id="card-park-area"></span>
+                    </div>
+                </div>
+                <div class="park-description">
+                    <p id="card-park-description"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Park Detail Modal (Hidden, kept for compatibility) -->
+        <div class="park-modal" id="park-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-park-name"></h2>
+                    <button class="close-btn" id="close-modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="park-info">
+                        <div class="info-item">
+                            <span id="modal-park-location"></span>
+                        </div>
+                        <div class="info-item">
+                            <span id="modal-park-area"></span>
+                        </div>
+                    </div>
+                    <div class="park-description">
+                        <p id="modal-park-description"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Buttons removed -->
+    </div>
+    
+    <!-- Bottom Controls with Navigation Menu -->
+    <div class="bottom-controls">
+        <div class="controls-row">
+            <button id="reset-zoom-btn" class="bottom-reset-btn">
+                <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                    <path d="M3 21v-5h5"/>
+                </svg>
+                <span class="reset-text">Reset View</span>
+            </button>
+            
+            <!-- Map Controls (individual buttons) -->
+            <button class="map-control-btn" id="zoom-in">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <button class="map-control-btn" id="zoom-out">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <button class="map-control-btn" id="fullscreen">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Swipe up indicator -->
+        <div class="swipe-indicator">
+            👆 SWIPE UP TO OPEN OPTIONS 👆
+        </div>
+    </div>
+    
+    <!-- Bottom gradient effect -->
+    <div class="bottom-gradient"></div>
+    
+    <!-- Options Panel -->
+    <div id="options-panel" class="options-panel">
+        <div class="options-panel-header">
+            <div class="view-toggle-container">
+                <label class="view-toggle-switch">
+                    <input type="checkbox" id="view-toggle">
+                    <span class="view-toggle-slider">
+                        <i class="fas fa-globe view-icon globe-icon"></i>
+                        <i class="fas fa-map view-icon map-icon"></i>
+                    </span>
+                </label>
+            </div>
+            <h2>RESET SELECTION</h2>
+            <button id="close-options" class="close-button">&times;</button>
+        </div>
+        <div class="options-panel-content">
+            <div class="options-columns">
+                <!-- Left Column: Add elements to visualization -->
+                <div class="options-column">
+                    <div class="options-section compact-section">
+                        <h3>Add elements to the visualisation</h3>
+                        <div class="options-controls">
+                            <div class="option-item">
+                                <span>Statistics Box</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="legend-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <span>ParksCard</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="details-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Choose park categories -->
+                <div class="options-column">
+                    <div class="options-section">
+                        <h3>Choose park categories to show</h3>
+                        <div class="options-group">
+                            <button class="option-button active" data-category="small">Small (< 50K)</button>
+                            <button class="option-button active" data-category="medium">Medium (50K-200K)</button>
+                            <button class="option-button active" data-category="large">Large (≥ 200K)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- JavaScript Files -->
+    <script type="module" src="js/dataManager.js"></script>
+    <script type="module" src="js/eventHandlers.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/parksVisualization.js"></script>
+
+</body>
+</html>

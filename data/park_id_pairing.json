@@ -1,0 +1,338 @@
+{
+  "tn aketajawe lolobata\n100246046": {
+    "id": 1,
+    "nama_data_tn": "Akatejawe-Lolobata National Park",
+    "nama_klhk": "TN Aketajawe Lolobata\n100246046",
+    "status": "matched"
+  },
+  "tn alas purwo\n100242023": {
+    "id": 2,
+    "nama_data_tn": "Alas Purwo National Park",
+    "nama_klhk": "TN Alas Purwo\n100242023",
+    "status": "matched"
+  },
+  "tn bali barat\n100243024": {
+    "id": 3,
+    "nama_data_tn": "Bali Barat National Park",
+    "nama_klhk": "TN Bali Barat\n100243024",
+    "status": "matched"
+  },
+  "tn baluran\n100242020": {
+    "id": 4,
+    "nama_data_tn": "Baluran National Park",
+    "nama_klhk": "TN Baluran\n100242020",
+    "status": "matched"
+  },
+  "tn bantimurung bulusaraung\n100245042": {
+    "id": 5,
+    "nama_data_tn": "Bantimurung-Bulusaraung National Park",
+    "nama_klhk": "TN Bantimurung Bulusaraung\n100245042",
+    "status": "matched"
+  },
+  "tn batang gadis\n100241002": {
+    "id": 6,
+    "nama_data_tn": "Batang Gadis National Park",
+    "nama_klhk": "TN Batang Gadis\n100241002",
+    "status": "matched"
+  },
+  "tn berbak\n100241007": {
+    "id": 7,
+    "nama_data_tn": "Berbak National Park",
+    "nama_klhk": "TN Berbak\n100241007",
+    "status": "matched"
+  },
+  "tn betung kerihun\n100244032": {
+    "id": 8,
+    "nama_data_tn": "Betung Kerihun National Park",
+    "nama_klhk": "TN Betung Kerihun\n100244032",
+    "status": "matched"
+  },
+  "tn bogani nani wartabone\n100245039": {
+    "id": 9,
+    "nama_data_tn": "Bogani Nani wartabone National Park",
+    "nama_klhk": "TN Bogani Nani Wartabone\n100245039",
+    "status": "matched"
+  },
+  "tn bromo tengger semeru\n100242021": {
+    "id": 10,
+    "nama_data_tn": "Bromo-Tengger-Semeru National Park",
+    "nama_klhk": "TN Bromo Tengger Semeru\n100242021",
+    "status": "matched"
+  },
+  "tn bukit baka bukit raya\n100244033": {
+    "id": 11,
+    "nama_data_tn": "Bukit Baka Bukit Raya National Park",
+    "nama_klhk": "TN Bukit Baka Bukit Raya\n100244033",
+    "status": "matched"
+  },
+  "tn bukit barisan selatan\n100241010": {
+    "id": 12,
+    "nama_data_tn": "Bukit Barisan National Park",
+    "nama_klhk": "TN Bukit Barisan Selatan\n100241010",
+    "status": "matched"
+  },
+  "tn bukit dua belas\n100241008": {
+    "id": 13,
+    "nama_data_tn": "Bukit Duabelas National Park",
+    "nama_klhk": "TN Bukit Dua Belas\n100241008",
+    "status": "matched"
+  },
+  "tn bukit tiga puluh\n100241005": {
+    "id": 14,
+    "nama_data_tn": "Bukit Tigapuluh National Park",
+    "nama_klhk": "TN Bukit Tiga Puluh\n100241005",
+    "status": "matched"
+  },
+  "tn bunaken\n100245038": {
+    "id": 15,
+    "nama_data_tn": "Bunaken National Park",
+    "nama_klhk": "TN Bunaken\n100245038",
+    "status": "matched"
+  },
+  "tn danau sentarum\n100244030": {
+    "id": 16,
+    "nama_data_tn": "Sentarum National Park",
+    "nama_klhk": "TN Danau Sentarum\n100244030",
+    "status": "matched"
+  },
+  "tn gandang dewata\n100245054": {
+    "id": 17,
+    "nama_data_tn": "Gandang Dewata National Park",
+    "nama_klhk": "TN Gandang Dewata\n100245054",
+    "status": "matched"
+  },
+  "tn gunung ciremai\n100242016": {
+    "id": 18,
+    "nama_data_tn": "Gunung Ceremai National Park",
+    "nama_klhk": "TN Gunung Ciremai\n100242016",
+    "status": "matched"
+  },
+  "tn gunung gede pangrango\n100242015": {
+    "id": 19,
+    "nama_data_tn": "Gunung Gede Pangrango National Park",
+    "nama_klhk": "TN Gunung Gede Pangrango\n100242015",
+    "status": "matched"
+  },
+  "tn gunung halimun salak\n100242014": {
+    "id": 20,
+    "nama_data_tn": "Gunung Halimun Salak National Park",
+    "nama_klhk": "TN Gunung Halimun Salak\n100242014",
+    "status": "matched"
+  },
+  "tn gunung leuser\n100241001": {
+    "id": 21,
+    "nama_data_tn": "Gunung Leuser National Park",
+    "nama_klhk": "TN Gunung Leuser\n100241001",
+    "status": "matched"
+  },
+  "tn gunung maras\n100241052": {
+    "id": 22,
+    "nama_data_tn": "Gunung Maras National Park",
+    "nama_klhk": "TN Gunung Maras\n100241052",
+    "status": "matched"
+  },
+  "tn gunung merapi\n100242019": {
+    "id": 23,
+    "nama_data_tn": "Gunung Merapi National Park",
+    "nama_klhk": "TN Gunung Merapi\n100242019",
+    "status": "matched"
+  },
+  "tn gunung merbabu\n100242017": {
+    "id": 24,
+    "nama_data_tn": "Gunung Merbabu National Park",
+    "nama_klhk": "TN Gunung Merbabu\n100242017",
+    "status": "matched"
+  },
+  "tn gunung palung\n100244031": {
+    "id": 25,
+    "nama_data_tn": "Gunung Palung National Park",
+    "nama_klhk": "TN Gunung Palung\n100244031",
+    "status": "matched"
+  },
+  "tn gunung rinjani\n100243025": {
+    "id": 26,
+    "nama_data_tn": "Gunung Rinjani National Park",
+    "nama_klhk": "TN Gunung Rinjani\n100243025",
+    "status": "matched"
+  },
+  "tn gunung tambora\n100243053": {
+    "id": 27,
+    "nama_data_tn": "Gunung Tambora National Park",
+    "nama_klhk": "TN Gunung Tambora\n100243053",
+    "status": "matched"
+  },
+  "tn karimunjawa\n100242018": {
+    "id": 28,
+    "nama_data_tn": "Karimun National Park",
+    "nama_klhk": "TN Karimunjawa\n100242018",
+    "status": "matched"
+  },
+  "tn kayan mentarang\n100244036": {
+    "id": 29,
+    "nama_data_tn": "Kayan Mentarang National Park",
+    "nama_klhk": "TN Kayan Mentarang\n100244036",
+    "status": "matched"
+  },
+  "tn kelimutu\n100243028": {
+    "id": 30,
+    "nama_data_tn": "Kelimutu National Park",
+    "nama_klhk": "TN Kelimutu\n100243028",
+    "status": "matched"
+  },
+  "tn kepulauan seribu\n100242013": {
+    "id": 31,
+    "nama_data_tn": "Kepulauan Seribu National Park",
+    "nama_klhk": "TN Kepulauan Seribu\n100242013",
+    "status": "matched"
+  },
+  "tn kepulauan togean\n100245041": {
+    "id": 32,
+    "nama_data_tn": "Kepulauan Togean National Park",
+    "nama_klhk": "TN Kepulauan Togean\n100245041",
+    "status": "matched"
+  },
+  "tn kerinci seblat\n100241006": {
+    "id": 33,
+    "nama_data_tn": "Kerinci Seblat National Park",
+    "nama_klhk": "TN Kerinci Seblat\n100241006",
+    "status": "matched"
+  },
+  "tn komodo\n100243029": {
+    "id": 34,
+    "nama_data_tn": "Komodo National Park",
+    "nama_klhk": "TN Komodo\n100243029",
+    "status": "matched"
+  },
+  "tn kutai\n100244037": {
+    "id": 35,
+    "nama_data_tn": "Kutai National Park",
+    "nama_klhk": "TN Kutai\n100244037",
+    "status": "matched"
+  },
+  "tn laiwangi wanggameti\n100243027": {
+    "id": 36,
+    "nama_data_tn": "Laiwangi Wanggameti National Park",
+    "nama_klhk": "TN Laiwangi Wanggameti\n100243027",
+    "status": "matched"
+  },
+  "tn lore lindu\n100245040": {
+    "id": 37,
+    "nama_data_tn": "Lore Rindu National Park",
+    "nama_klhk": "TN Lore Lindu\n100245040",
+    "status": "matched"
+  },
+  "tn lorentz\n100247049": {
+    "id": 38,
+    "nama_data_tn": "Lorentz National Park",
+    "nama_klhk": "TN Lorentz\n100247049",
+    "status": "matched"
+  },
+  "tn manupeu tanah daru\n100243026": {
+    "id": 39,
+    "nama_data_tn": "Manupeu Tanah Daru National Park",
+    "nama_klhk": "TN Manupeu Tanah Daru\n100243026",
+    "status": "matched"
+  },
+  "tn manusela\n100246047": {
+    "id": 40,
+    "nama_data_tn": "Manusela National Park",
+    "nama_klhk": "TN Manusela\n100246047",
+    "status": "matched"
+  },
+  "tn meru betiri\n100242022": {
+    "id": 41,
+    "nama_data_tn": "Meru Betiri National Park",
+    "nama_klhk": "TN Meru Betiri\n100242022",
+    "status": "matched"
+  },
+  "tn rawa aopa watumohai\n100245044": {
+    "id": 42,
+    "nama_data_tn": "Rawa Aopa Watumohai National Park",
+    "nama_klhk": "TN Rawa Aopa Watumohai\n100245044",
+    "status": "matched"
+  },
+  "tn sebangau\n100244034": {
+    "id": 43,
+    "nama_data_tn": "Sebangau National Park",
+    "nama_klhk": "TN Sebangau\n100244034",
+    "status": "matched"
+  },
+  "tn sembilang\n100241009": {
+    "id": 44,
+    "nama_data_tn": "Sembilang National Park",
+    "nama_klhk": "TN Sembilang\n100241009",
+    "status": "matched"
+  },
+  "tn siberut\n100241003": {
+    "id": 45,
+    "nama_data_tn": "Siberut National Park",
+    "nama_klhk": "TN Siberut\n100241003",
+    "status": "matched"
+  },
+  "tn taka bonerate\n100245043": {
+    "id": 46,
+    "nama_data_tn": "Takabonerate National Park",
+    "nama_klhk": "TN Taka Bonerate\n100245043",
+    "status": "matched"
+  },
+  "tn tanjung puting\n100244035": {
+    "id": 47,
+    "nama_data_tn": "Tanjung Puting National Park",
+    "nama_klhk": "TN Tanjung Puting\n100244035",
+    "status": "matched"
+  },
+  "tn teluk cenderawasih\n100247048": {
+    "id": 48,
+    "nama_data_tn": "Teluk Cendrawasih National Park",
+    "nama_klhk": "TN Teluk Cenderawasih\n100247048",
+    "status": "matched"
+  },
+  "tn tesso nilo\n100241004": {
+    "id": 49,
+    "nama_data_tn": "Tesso Nilo National Park",
+    "nama_klhk": "TN Tesso Nilo\n100241004",
+    "status": "matched"
+  },
+  "tn ujung kulon\n100242012": {
+    "id": 50,
+    "nama_data_tn": "Ujung Kulon National Park",
+    "nama_klhk": "TN Ujung Kulon\n100242012",
+    "status": "matched"
+  },
+  "tn wakatobi\n100245045": {
+    "id": 51,
+    "nama_data_tn": "Wakatobi National Park",
+    "nama_klhk": "TN Wakatobi\n100245045",
+    "status": "matched"
+  },
+  "tn wasur\n100247050": {
+    "id": 52,
+    "nama_data_tn": "Wasur National Park",
+    "nama_klhk": "TN Wasur\n100247050",
+    "status": "matched"
+  },
+  "tn way kambas\n100241011": {
+    "id": 53,
+    "nama_data_tn": "Way Kambas National Park",
+    "nama_klhk": "TN Way Kambas\n100241011",
+    "status": "matched"
+  },
+  "tn zamrud\n100241051": {
+    "id": 54,
+    "nama_data_tn": "Zamrud National Park",
+    "nama_klhk": "TN Zamrud\n100241051",
+    "status": "matched"
+  },
+  "moyo satonda": {
+    "id": 55,
+    "nama_data_tn": "Moyo Satonda National Park",
+    "nama_klhk": "-",
+    "status": "unmatched"
+  },
+  "mutis timau": {
+    "id": 56,
+    "nama_data_tn": "Mutis Timau",
+    "nama_klhk": "-",
+    "status": "unmatched"
+  }
+}

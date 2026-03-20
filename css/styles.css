@@ -1,0 +1,1180 @@
+/* Import Shared Idle Effects - Disabled because file is missing in this project structure */
+/* @import url('../../shared/idle-effects.css'); */
+
+
+/* Import Font Awesome for icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css');
+
+/* Animations */
+@keyframes slideInRight {
+    from {
+        transform: translate(100%, -50%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(0, -50%);
+        opacity: 1;
+    }
+}
+
+/* Main container styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    touch-action: pan-y; /* Allow vertical panning only */
+    background-color: #000; /* Dark background as fallback */
+}
+
+/* Zoom Vignette Effect */
+.zoom-vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 500;
+    opacity: 0;
+    background: radial-gradient(circle, transparent 30%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    touch-action: none; /* Disable all touch actions on container */
+}
+
+/* Map container */
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    touch-action: auto; /* Allow all map interactions including pinch zoom */
+}
+
+/* Sembunyikan kontrol Mapbox di kanan atas */
+.mapboxgl-ctrl-top-right {
+    display: none !important;
+}
+
+/* Main Title styles */
+.main-title {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    color: #fff;
+}
+
+.main-title h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.main-title p {
+    font-size: 16px;
+    margin: 0;
+    color: #ccc;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+
+
+/* Bottom Controls with Navigation Menu */
+.bottom-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.controls-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.bottom-reset-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: rgba(255, 255, 255, 1);
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bottom-reset-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.bottom-reset-btn .reset-icon {
+    width: 16px;
+    height: 16px;
+}
+
+
+
+.map-control-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.map-control-btn:hover {
+    background-color: rgba(41, 128, 185, 0.8);
+    color: white;
+    border-color: rgba(41, 128, 185, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+}
+
+.map-control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(41, 128, 185, 0.2);
+}
+
+.nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Swipe Indicator */
+.swipe-indicator {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    z-index: 99;
+    margin-top: 5px;
+}
+
+.swipe-indicator i {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+/* Keyframes pulse dihapus */
+
+/* Bottom Gradient Effect */
+.bottom-gradient {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    pointer-events: none;
+    z-index: 90;
+}
+
+/* Options Panel */
+.options-panel {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%; /* Wider on small screens */
+    max-width: 700px; /* Increased to fit items in one line */
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 15px 15px 0 0;
+    z-index: 200;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    display: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 5px;
+}
+
+.options-panel.open {
+    display: block !important;
+}
+
+.options-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.options-panel-header h2 {
+    color: #fff;
+    font-size: 12px;
+    margin: 0;
+    margin-left: auto;
+    margin-right: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: normal;
+}
+
+.view-toggle-container {
+    display: flex;
+    align-items: center;
+}
+
+.view-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 30px;
+}
+
+.view-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.view-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .3s;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.view-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 32px;
+    left: 3px;
+    bottom: 2px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.view-icon {
+    color: #fff;
+    font-size: 16px;
+    z-index: 2;
+    position: relative;
+    transition: color 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+
+.view-icon:hover {
+    transform: scale(1.1);
+}
+
+.globe-icon {
+    margin-left: 3px;
+}
+
+.map-icon {
+    margin-right: 3px;
+}
+
+input:checked + .view-toggle-slider:before {
+    transform: translateX(32px);
+}
+
+input:checked + .view-toggle-slider {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+input:checked + .view-toggle-slider .map-icon {
+    color: #000;
+}
+
+input:not(:checked) + .view-toggle-slider .globe-icon {
+    color: #000;
+}
+
+.close-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.close-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Options Panel Content */
+.options-panel-content {
+    padding: 10px 12px;
+    margin: 0 auto;
+    overflow-y: visible;
+    height: auto;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.options-columns {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* Safe wrapping if screen is too narrow */
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.options-column {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.options-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+.options-section.compact-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 8px 15px; /* More compact padding */
+}
+
+.compact-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 10px;
+}
+
+.options-section h3 {
+    display: none; /* Hide titles to achieve single line look */
+}
+
+.compact-section h3 {
+    margin-bottom: 0; /* Remove bottom margin for inline layout */
+    white-space: nowrap;
+}
+
+/* Options Group for Category Buttons */
+.options-group {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.options-controls {
+    display: flex;
+    flex-direction: row;
+    gap: 15px; /* Increased gap between items */
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 0; /* Remove margin for compact layout */
+}
+
+/* Toggle Switch */
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    white-space: nowrap;
+}
+
+.option-item span {
+    color: #fff;
+    font-size: 11px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 18px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: .3s;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #fff;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(18px);
+    background-color: #000;
+}
+
+/* Options Buttons */
+.options-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+    margin-top: 6px;
+}
+
+.option-btn {
+    padding: 3px 8px; /* Reduced from 5px 10px */
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    color: #fff;
+    font-size: 9px; /* Reduced from 10px */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 50px;
+    text-align: center;
+}
+
+.option-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.15);
+}
+
+.option-btn.active {
+    background-color: #fff;
+    color: #000;
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* Option Button Styles (for category buttons) */
+.option-button {
+    padding: 3px 8px; /* Reduced from 5px 10px */
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    color: #fff;
+    font-size: 9px; /* Reduced from 10px */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 50px;
+    text-align: center;
+    margin: 2px;
+}
+
+.option-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.15);
+}
+
+.option-button.active {
+    background-color: #fff;
+    color: #000;
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.option-button.active:hover {
+    background-color: #fff;
+    color: #000;
+}
+.reset-zoom-btn:hover {
+    background-color: rgba(41, 128, 185, 0.8);
+    color: white;
+    border-color: rgba(41, 128, 185, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+}
+
+.reset-zoom-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(41, 128, 185, 0.2);
+}
+
+.reset-icon {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+}
+
+.reset-text {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* Bottom Navigation Buttons */
+.nav-buttons {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background-color: rgba(41, 128, 185, 0.8);
+    color: white;
+    border-color: rgba(41, 128, 185, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(41, 128, 185, 0.2);
+}
+
+.nav-icon {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+}
+
+.nav-text {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.back-btn {
+    margin-left: 0;
+}
+
+.home-btn {
+    margin-right: 0;
+}
+
+/* Parks Statistics styles */
+.parks-stats {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 12px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    touch-action: none; /* Prevent pinch zoom on stats panel */
+    user-select: none; /* Prevent text selection */
+    -webkit-user-select: none; /* Prevent text selection on iOS */
+    -webkit-touch-callout: none; /* Prevent callout on iOS */
+    pointer-events: none; /* Allow globe interactions through the stats panel */
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 100px;
+    flex: 1;
+    padding: 5px;
+}
+
+.stat-label {
+    font-size: 13.8px;
+    color: #bbb;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.stat-value {
+    font-size: 18.4px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 4px;
+    line-height: 1.1;
+}
+
+.stat-unit {
+    font-size: 11px;
+    color: #ffffff;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.stat-percentage {
+    font-size: 11px;
+    color: #3498db;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Parks List Container */
+.parks-list-container {
+    position: absolute;
+    bottom: 80px; /* Diubah dari 0px menjadi 80px agar lebih naik ke atas dan di atas menu navigasi */
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 20px 0 40px 0; /* Menambah padding bawah dari 30px menjadi 40px */
+    touch-action: none; /* Prevent pinch zoom on parks list container */
+    pointer-events: none; /* Default to none so padding doesn't block map zoom */
+}
+
+.parks-list-container::before {
+    display: none; /* Menghapus kotak opacity di bawah card */
+}
+
+.parks-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px 15px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.parks-list-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.scroll-hint {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+}
+
+.parks-list-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 30px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    pointer-events: auto; /* Enable interaction for the list itself */
+}
+
+.parks-list-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.parks-list {
+    display: flex;
+    gap: 18px; /* 10% smaller from 20px */
+    padding-bottom: 4.5px; /* 10% smaller from 5px */
+}
+
+.swipe-hint {
+    text-align: center;
+    padding: 5px 0;
+    margin-top: 10px;
+}
+
+.swipe-hint span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* Park Card Styles */
+.park-card {
+    min-width: 300px; /* 10% smaller from 189px */
+    max-width: 300px; /* 10% smaller from 189px */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 11px; /* 10% smaller from 12px */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    touch-action: none; /* Prevent pinch zoom on park cards */
+    user-select: none; /* Prevent text selection */
+    -webkit-user-select: none; /* Prevent text selection on iOS */
+    -webkit-touch-callout: none; /* Prevent callout on iOS */
+    display: flex;
+    flex-direction: row;
+    height: 120px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.park-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(52, 152, 219, 0.5);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.park-card.active {
+    background: rgba(255, 255, 0, 0.2);
+    border-color: #ffff00;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 255, 0, 0.3);
+    margin-top: 5px; /* Menambahkan margin atas untuk mencegah terpotong */
+    z-index: 10; /* Memastikan card aktif tampil di atas card lainnya */
+}
+
+.park-thumbnail {
+    display: flex;
+    /* width: 40%; */
+    height: 100%;
+    margin-bottom: 0;
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.satellite-thumbnail {
+    width: 80%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+.park-card:hover .satellite-thumbnail {
+    transform: scale(1.05);
+}
+
+.park-info-container {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.park-name {
+    font-size: 14.4px; /* 10% smaller from 16px */
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 7.2px; /* 10% smaller from 8px */
+    line-height: 1.2; /* Slightly reduced */
+}
+
+.park-location {
+    font-size: 11.7px; /* 10% smaller from 13px */
+    color: #3498db;
+    margin-bottom: 5.4px; /* 10% smaller from 6px */
+    font-weight: 500;
+}
+
+.park-area {
+    font-size: 10.8px; /* 10% smaller from 12px */
+    color: #bbb;
+    margin-bottom: 10.8px; /* 10% smaller from 12px */
+}
+
+.park-description {
+    font-size: 9.9px; /* 10% smaller from 11px */
+    color: #ccc;
+    line-height: 1.3; /* Slightly reduced from 1.4 */
+    /* Removed text truncation properties for park cards in list */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Override for park detail card description to show full text */
+.park-detail-card .park-description {
+    display: block;
+    overflow: visible;
+    text-overflow: initial;
+}
+
+/* Park Detail Card (Right Side) */
+.park-detail-card {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    width: auto; /* Changed from fixed width to auto */
+    min-width: 224px; /* Minimum width */
+    max-width: 320px; /* Maximum width */
+    background: rgba(17, 17, 17, 0.95);
+    border-radius: 12px; /* Slightly smaller border radius */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 8px 21px rgba(0, 0, 0, 0.5); /* Adjusted shadow */
+    display: none;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideInRight 0.3s ease-out;
+    touch-action: none; /* Prevent pinch zoom on detail card */
+    user-select: none; /* Prevent text selection */
+    -webkit-user-select: none; /* Prevent text selection on iOS */
+    -webkit-touch-callout: none; /* Prevent callout on iOS */
+}
+
+/* Satellite Snapshot */
+.satellite-snapshot {
+    width: 100%;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.satellite-snapshot::before {
+    content: "Satellite View";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Park Detail Modal */
+.park-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    touch-action: none; /* Prevent pinch zoom on modal */
+    user-select: none; /* Prevent text selection */
+    -webkit-user-select: none; /* Prevent text selection on iOS */
+    -webkit-touch-callout: none; /* Prevent callout on iOS */
+}
+
+.modal-content {
+    background: rgba(17, 17, 17, 0.95);
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.modal-header, .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px 8px 24px; /* Reduced bottom padding from 16px to 8px */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-header-content {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 20% smaller from 10px */
+}
+
+.card-logo {
+    width: 20px; /* 20% smaller from 24px */
+    height: 20px; /* 20% smaller from 24px */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 15px; /* 30% smaller from 22px */
+    color: #fff;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Smaller close button for card */
+#close-card {
+    font-size: 17px; /* 30% smaller from 24px */
+    width: 25px; /* 30% smaller from 35px */
+    height: 25px; /* 30% smaller from 35px */
+    padding: 3px; /* 30% smaller from 5px */
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body {
+    padding: 25px 30px 30px 30px;
+}
+
+.card-body {
+    padding: 5px 17px 17px 17px; /* Reduced top padding from 14px to 5px */
+}
+
+.park-info {
+    margin-bottom: 20px;
+}
+
+/* Smaller margin for card info - Reduced to move narration up */
+.card-body .park-info {
+    margin-bottom: 8px; /* Reduced from 14px to 8px */
+}
+
+
+.info-item {
+    display: flex;
+    margin-bottom: 7px; /* 30% smaller from 10px */
+    align-items: center;
+}
+
+/* Specific styling for card info values - Increased by 10% */
+.card-body .info-item span {
+    font-size: 11px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #3498db;
+    min-width: 56px; /* 30% smaller from 80px */
+    margin-right: 7px; /* 30% smaller from 10px */
+    font-size: 11px; /* Added smaller font size */
+}
+
+.park-description p {
+    line-height: 1.5;
+    color: #ccc;
+    margin: 0;
+    font-size: 11px; /* Increased by 10% from 10px */
+}
+
+/* Specific styling for card description - Increased by 10% */
+.card-body .park-description p {
+    font-size: 11px;
+    /* No text truncation, showing full narration */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title h1 {
+        font-size: 22px;
+    }
+    
+    .main-title p {
+        font-size: 14px;
+    }
+    
+    .parks-stats {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+    }
+    
+    .parks-list-wrapper {
+        padding: 0 20px;
+    }
+    
+    .park-card {
+        min-width: 250px;
+        max-width: 250px;
+        padding: 15px;
+    }
+    
+    .nav-buttons {
+        top: 15px;
+        left: 15px;
+    }
+    
+    .nav-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .parks-list-header {
+        padding: 0 20px 15px 20px;
+    }
+    
+    .parks-list-wrapper {
+        padding: 0 15px;
+    }
+    
+    .park-card {
+        min-width: 220px;
+        max-width: 220px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .modal-header,
+    .modal-body {
+        padding: 20px;
+    }
+}
+
